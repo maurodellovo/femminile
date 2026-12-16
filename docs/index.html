@@ -43,6 +43,15 @@ tr.me td{background:var(--me);font-weight:700}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:7px 13px;cursor:pointer}
 .btn[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.gsel{display:flex;align-items:center;gap:6px;margin-bottom:10px;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:inherit;font-weight:700;font-size:15px;min-width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.chip small{font-size:10px;margin-left:1px;opacity:.7}
+.chip.fatta{color:var(--mut)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.frec{font:inherit;font-size:26px;line-height:1;width:36px;height:42px;border:0;border-radius:10px;background:var(--card);color:var(--acc);cursor:pointer}
+.frec:disabled{opacity:.3}
 footer{text-align:center;font-size:12px;color:var(--mut);padding:10px 0 30px}
 footer a{color:inherit}
 </style>
@@ -96,13 +105,34 @@ function renderReno(){
     `<div class="card"><h2>Risultati</h2>${fatte.slice().reverse().map(p=>`<div class="gr"><span class="esito ${esito(p)}">${esito(p)}</span> ${gior(p)}</div>${riga(p)}`).join('')||'<p class="muted">Nessuna partita giocata.</p>'}</div>`+
     (prossime.length>1?`<div class="card"><h2>Prossime</h2>${prossime.slice(1).map(p=>`<div class="gr">${gior(p)}</div>${riga(p)}`).join('')}</div>`:'');
 }
+let gSel=null;
 function renderPartite(){
-  const L=D.partite.filter(p=>!soloReno||p.casa===ME||p.ospite===ME);
-  const g=[...new Set(L.map(p=>p.n??p.g))].sort((a,b)=>a-b);
-  $('#partite').innerHTML=`<div class="bar"><button class="btn" id="tutte" aria-pressed="${!soloReno}">Tutte</button><button class="btn" id="mie" aria-pressed="${soloReno}">Solo Reno Centese</button></div>`+
-    g.map(n=>{const P=L.filter(p=>(p.n??p.g)===n);return `<div class="card" id="g${n}"><h2>${gior(P[0])}</h2>${P.map(riga).join('')}</div>`}).join('');
-  const prima=L.find(p=>!giocata(p));if(prima&&!renderPartite.fatto){renderPartite.fatto=1;setTimeout(()=>document.getElementById('g'+(prima.n??prima.g))?.scrollIntoView(),50)}
+  const num=p=>p.n??p.g;
+  const tutteG=[...new Set(D.partite.map(num))].sort((a,b)=>a-b);
+  if(gSel==null){const pr=D.partite.filter(p=>!giocata(p)&&p.data).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora))[0];gSel=pr?num(pr):tutteG[tutteG.length-1]}
+  const filtro=`<div class="bar"><button class="btn" id="tutte" aria-pressed="${!soloReno}">Per giornata</button><button class="btn" id="mie" aria-pressed="${soloReno}">Solo Reno Centese</button></div>`;
+  let corpo;
+  if(soloReno){
+    const L=D.partite.filter(p=>p.casa===ME||p.ospite===ME).sort((a,b)=>num(a)-num(b));
+    corpo=L.map(p=>`<div class="card"><div class="gr">${gior(p)}</div>${riga(p)}</div>`).join('');
+  }else{
+    const P=D.partite.filter(p=>num(p)===gSel),k=tutteG.indexOf(gSel);
+    corpo=`<div class="gsel"><button class="frec" id="gprev" ${k<=0?'disabled':''} aria-label="Giornata precedente">‹</button>
+      <div class="chips" id="chips">${tutteG.map(n=>{const q=D.partite.filter(p=>num(p)===n);const fatta=q.every(giocata);
+        return `<button class="chip${n===gSel?' on':''}${fatta?' fatta':''}" data-g="${n}">${q[0].g}<small>${q[0].fase[0]}</small></button>`}).join('')}</div>
+      <button class="frec" id="gnext" ${k>=tutteG.length-1?'disabled':''} aria-label="Giornata successiva">›</button></div>
+      <div class="card"><h2>${gior(P[0])}</h2>${P.map(riga).join('')}</div>
+      <p class="muted" style="text-align:center">A = andata · R = ritorno · in grigio le giornate già giocate</p>`;
+  }
+  $('#partite').innerHTML=filtro+corpo;
   $('#tutte').onclick=()=>{soloReno=false;renderPartite()};$('#mie').onclick=()=>{soloReno=true;renderPartite()};
+  if(!soloReno){
+    const vai=n=>{gSel=n;renderPartite()};
+    document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>vai(+b.dataset.g));
+    const k=tutteG.indexOf(gSel);
+    $('#gprev').onclick=()=>k>0&&vai(tutteG[k-1]);$('#gnext').onclick=()=>k<tutteG.length-1&&vai(tutteG[k+1]);
+    const on=document.querySelector('.chip.on'),c=$('#chips');if(on)c.scrollLeft=on.offsetLeft-c.clientWidth/2+on.clientWidth/2;
+  }
 }
 const viste={reno:renderReno,partite:renderPartite,classifica:()=>{$('#classifica').innerHTML=`<div class="card"><h2>Classifica</h2>${tabClassifica()}</div>`}};
 function route(){
