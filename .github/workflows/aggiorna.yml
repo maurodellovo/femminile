@@ -1,0 +1,44 @@
+name: Aggiorna femminile
+
+on:
+  schedule:
+    - cron: "23 6,12,18,22 * * *"   # UTC: circa 7, 13, 19, 23 ora italiana (in inverno)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/aggiorna.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dati
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Scarica calendario e classifica
+        run: python scripts/femminile.py
+      - name: Salva
+        run: |
+          git config user.name "aggiornamento-automatico"
+          git config user.email "actions@users.noreply.github.com"
+          for tentativo in 1 2 3; do
+            git add docs/data.json
+            if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
+            git commit -q -m "Femminile: dati aggiornati"
+            if git pull --rebase -q && git push -q; then echo "Salvato"; exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main && git reset -q --hard origin/main
+            python scripts/femminile.py
+            sleep $((tentativo * 5))
+          done
+          exit 1

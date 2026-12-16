@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Femminile</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<meta name="theme-color" content="#6b2fa8">
+<style>
+:root{--bg:#f6f3fb;--card:#fff;--ink:#1d1630;--mut:#6c6680;--line:#e4def0;--acc:#6b2fa8;--acc2:#d9468c;--me:#fff3c4;--ok:#1b8a4b;--ko:#c62828;--x:#9a8fb3}
+@media (prefers-color-scheme:dark){:root{--bg:#14112b;--card:#1e1a38;--ink:#efeaff;--mut:#a59fbf;--line:#2e2852;--me:#4a4220}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:18px 16px 0}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 12px;opacity:.9;font-size:13px}
+nav{display:flex;gap:4px}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;font-weight:600;border-bottom:4px solid transparent;opacity:.8}
+nav a[aria-current=page]{border-color:#fff;opacity:1}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:17px}
+.muted{color:var(--mut);font-size:13px}
+.next{border-left:5px solid var(--acc2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 3px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.t,th.t{text-align:left;padding-left:6px}
+td.pt{font-weight:800;font-size:16px}
+tr.me td{background:var(--me);font-weight:700}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.match:first-of-type{border-top:0}
+.match .c{text-align:right}.match .o{text-align:left}
+.match .r{font-weight:800;font-size:18px;min-width:56px;text-align:center}
+.match .r.da{font-size:13px;font-weight:600;color:var(--mut)}
+.match.me{background:var(--me);margin:0 -14px;padding:10px 14px}
+.match .info{grid-column:1/-1;text-align:center;font-size:12px;color:var(--mut);margin-top:-4px}
+.esito{display:inline-block;min-width:22px;padding:2px 6px;border-radius:6px;color:#fff;font-weight:800;font-size:12px}
+.esito.V{background:var(--ok)}.esito.N{background:var(--x)}.esito.P{background:var(--ko)}
+.gr{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin:4px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:inherit;border-radius:999px;padding:7px 13px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:10px 0 30px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚽ Femminile</h1>
+  <p id="sotto">Calcio a 8 – Fun League · UISP Bologna</p>
+  <nav>
+    <a href="#reno">Reno Centese</a>
+    <a href="#partite">Partite</a>
+    <a href="#classifica">Classifica</a>
+  </nav>
+</header>
+<main>
+  <section id="reno"></section>
+  <section id="partite" hidden></section>
+  <section id="classifica" hidden></section>
+</main>
+<footer id="piede"></footer>
+<script>
+const ME='SP RENO CENTESE';
+let D=null,soloReno=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nome=s=>String(s).toLowerCase().replace(/(^|[\s.'-])\p{L}/gu,m=>m.toUpperCase()).replace(/\bSp\b/,'SP').replace(/\bAsd\b/,'ASD').replace(/\bHsl\b/,'HSL');
+const oggi=new Date().toISOString().slice(0,10);
+const giocata=p=>p.gc!=null&&p.go!=null;
+const dataIt=(d,o)=>d?new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+(o?' ore '+o:''):'data da definire';
+function esito(p){if(!giocata(p))return '';const mio=p.casa===ME?p.gc:p.go,loro=p.casa===ME?p.go:p.gc;return mio>loro?'V':mio<loro?'P':'N'}
+function riga(p){
+  const me=p.casa===ME||p.ospite===ME;
+  return `<div class="match${me?' me':''}"><div class="c">${esc(nome(p.casa))}</div>
+    <div class="r ${giocata(p)?'':'da'}">${giocata(p)?p.gc+' – '+p.go:(p.risultato&&p.risultato!=='-'?esc(p.risultato):'vs')}</div>
+    <div class="o">${esc(nome(p.ospite))}</div>
+    <div class="info">${esc(dataIt(p.data,p.ora))}${p.campo?' · '+esc(nome(p.campo)):''}</div></div>`;
+}
+function tabClassifica(){
+  return `<table><thead><tr><th>#</th><th class="t">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>N</th><th>P</th><th>Gol</th><th>DR</th></tr></thead><tbody>
+  ${D.classifica.map((r,i)=>`<tr class="${r.squadra===ME?'me':''}"><td>${i+1}</td><td class="t">${esc(nome(r.squadra))}</td><td class="pt">${r.pt}</td><td>${r.g}</td><td>${r.v}</td><td>${r.n}</td><td>${r.p}</td><td>${r.gf}:${r.gs}</td><td>${r.dr>0?'+':''}${r.dr}</td></tr>`).join('')}
+  </tbody></table><p class="muted">Gol = fatti:subiti · DR = differenza reti</p>`;
+}
+function renderReno(){
+  const mie=D.partite.filter(p=>p.casa===ME||p.ospite===ME);
+  const fatte=mie.filter(giocata),prossime=mie.filter(p=>!giocata(p)).sort((a,b)=>(a.data||'9').localeCompare(b.data||'9'));
+  const pos=D.classifica.findIndex(r=>r.squadra===ME),r=D.classifica[pos];
+  $('#reno').innerHTML=
+    (prossime[0]?`<div class="card next"><h2>Prossima partita · ${prossime[0].g}ª giornata</h2>${riga(prossime[0])}</div>`:'')+
+    (r?`<div class="card"><h2>${pos+1}° posto · ${r.pt} punti</h2><p class="muted">${r.g} giocate · ${r.v} vinte · ${r.n} pareggiate · ${r.p} perse · gol ${r.gf}:${r.gs}</p></div>`:'')+
+    `<div class="card"><h2>Risultati</h2>${fatte.slice().reverse().map(p=>`<div class="gr"><span class="esito ${esito(p)}">${esito(p)}</span> ${p.g}ª giornata</div>${riga(p)}`).join('')||'<p class="muted">Nessuna partita giocata.</p>'}</div>`+
+    (prossime.length>1?`<div class="card"><h2>Prossime</h2>${prossime.slice(1).map(p=>`<div class="gr">${p.g}ª giornata</div>${riga(p)}`).join('')}</div>`:'');
+}
+function renderPartite(){
+  const L=D.partite.filter(p=>!soloReno||p.casa===ME||p.ospite===ME);
+  const g=[...new Set(L.map(p=>p.g))].sort((a,b)=>a-b);
+  $('#partite').innerHTML=`<div class="bar"><button class="btn" id="tutte" aria-pressed="${!soloReno}">Tutte</button><button class="btn" id="mie" aria-pressed="${soloReno}">Solo Reno Centese</button></div>`+
+    g.map(n=>{const P=L.filter(p=>p.g===n);return `<div class="card"><h2>${n}ª giornata${P[0].fase?' · '+esc(P[0].fase):''}</h2>${P.map(riga).join('')}</div>`}).join('');
+  $('#tutte').onclick=()=>{soloReno=false;renderPartite()};$('#mie').onclick=()=>{soloReno=true;renderPartite()};
+}
+const viste={reno:renderReno,partite:renderPartite,classifica:()=>{$('#classifica').innerHTML=`<div class="card"><h2>Classifica</h2>${tabClassifica()}</div>`}};
+function route(){
+  const v=viste[location.hash.slice(1)]?location.hash.slice(1):'reno';
+  for(const k in viste)$('#'+k).hidden=k!==v;
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  viste[v]();
+}
+const fdt=v=>{if(!v)return'';const[d,t]=v.split('T');const[y,m,g]=d.split('-');return `${g}/${m}/${y} ${t}`};
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  D=j;$('#sotto').textContent=`${nome(D.torneo||'Calcio a 8 – Fun League')} · UISP Bologna`;
+  $('#piede').innerHTML=`Dati dal sito <a href="${esc(D.fonte)}">UISP Bologna</a> · ultimo aggiornamento ${esc(fdt(D.aggiornato))} · controllato ${esc(fdt(D.controllato))}`;
+  addEventListener('hashchange',route);route();
+}).catch(()=>{$('#reno').innerHTML='<div class="card"><p>Dati non ancora disponibili.</p></div>'});
+</script>
+</body>
+</html>
