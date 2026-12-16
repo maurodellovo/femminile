@@ -125,7 +125,8 @@
    "risultato": "4 - 0",
    "data": "2026-10-19",
    "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
+   "campo": "DLF VIA SERLIO",
+   "n": 1
   },
   {
    "id": "1281643",
@@ -138,7 +139,8 @@
    "risultato": "3 - 5",
    "data": "2026-10-19",
    "ora": "21:15",
-   "campo": "MARZABOTTO"
+   "campo": "MARZABOTTO",
+   "n": 1
   },
   {
    "id": "1281640",
@@ -151,7 +153,8 @@
    "risultato": "4 - 1",
    "data": "2026-10-21",
    "ora": "21:00",
-   "campo": "RASTIGNANO"
+   "campo": "RASTIGNANO",
+   "n": 1
   },
   {
    "id": "1281641",
@@ -164,7 +167,8 @@
    "risultato": "7 - 0",
    "data": "2026-10-22",
    "ora": "20:15",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 1
   },
   {
    "id": "1281642",
@@ -177,72 +181,8 @@
    "risultato": "0 - 1",
    "data": "2026-10-22",
    "ora": "20:30",
-   "campo": "CASTENASO"
-  },
-  {
-   "id": "1281686",
-   "g": 1,
-   "fase": "Ritorno",
-   "casa": "DON ORIONE BOLOGNA",
-   "ospite": "MURRI",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-01-26",
-   "ora": "21:00",
-   "campo": "ZONI"
-  },
-  {
-   "id": "1281684",
-   "g": 1,
-   "fase": "Ritorno",
-   "casa": "ASD UNI.CA FARO PORRETTA",
-   "ospite": "TEAM SPORT WOMEN",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-01-27",
-   "ora": "20:30",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
-  },
-  {
-   "id": "1281685",
-   "g": 1,
-   "fase": "Ritorno",
-   "casa": "SPORTING PIANORESE",
-   "ospite": "SAN GIROLAMO RASTIGNANO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-01-28",
-   "ora": "21:15",
-   "campo": "PIANORELLO"
-  },
-  {
-   "id": "1281688",
-   "g": 1,
-   "fase": "Ritorno",
-   "casa": "HSL LEONESSE BLU",
-   "ospite": "ATHLETIC CLUB 1969",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-01-28",
-   "ora": "21:30",
-   "campo": "PIZZOLI"
-  },
-  {
-   "id": "1281687",
-   "g": 1,
-   "fase": "Ritorno",
-   "casa": "SP RENO CENTESE",
-   "ospite": "CASTENASO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-01-29",
-   "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
+   "campo": "CASTENASO",
+   "n": 1
   },
   {
    "id": "1281647",
@@ -255,7 +195,8 @@
    "risultato": "1 - 0",
    "data": "2026-10-28",
    "ora": "21:00",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 2
   },
   {
    "id": "1281645",
@@ -268,7 +209,8 @@
    "risultato": "3 - 1",
    "data": "2026-10-29",
    "ora": "20:30",
-   "campo": "CASTENASO"
+   "campo": "CASTENASO",
+   "n": 2
   },
   {
    "id": "1281646",
@@ -281,7 +223,8 @@
    "risultato": "0 - 8",
    "data": "2026-10-29",
    "ora": "21:15",
-   "campo": "PIANORELLO"
+   "campo": "PIANORELLO",
+   "n": 2
   },
   {
    "id": "1281648",
@@ -294,7 +237,8 @@
    "risultato": "0 - 0",
    "data": "2026-10-29",
    "ora": "21:30",
-   "campo": "PIZZOLI"
+   "campo": "PIZZOLI",
+   "n": 2
   },
   {
    "id": "1281644",
@@ -307,72 +251,8 @@
    "risultato": "4 - 0",
    "data": "2026-10-30",
    "ora": "21:00",
-   "campo": "BANZI - RENO CENTESE"
-  },
-  {
-   "id": "1281693",
-   "g": 2,
-   "fase": "Ritorno",
-   "casa": "TEAM SPORT WOMEN",
-   "ospite": "HSL LEONESSE BLU",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-01",
-   "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
-  },
-  {
-   "id": "1281689",
-   "g": 2,
-   "fase": "Ritorno",
-   "casa": "ATHLETIC CLUB 1969",
-   "ospite": "SP RENO CENTESE",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-01",
-   "ora": "21:15",
-   "campo": "MARZABOTTO"
-  },
-  {
-   "id": "1281690",
-   "g": 2,
-   "fase": "Ritorno",
-   "casa": "DON ORIONE BOLOGNA",
-   "ospite": "CASTENASO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-02",
-   "ora": "21:00",
-   "campo": "ZONI"
-  },
-  {
-   "id": "1281692",
-   "g": 2,
-   "fase": "Ritorno",
-   "casa": "SAN GIROLAMO RASTIGNANO",
-   "ospite": "ASD UNI.CA FARO PORRETTA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-03",
-   "ora": "21:00",
-   "campo": "RASTIGNANO"
-  },
-  {
-   "id": "1281691",
-   "g": 2,
-   "fase": "Ritorno",
-   "casa": "MURRI",
-   "ospite": "SPORTING PIANORESE",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-04",
-   "ora": "20:15",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
+   "campo": "BANZI - RENO CENTESE",
+   "n": 2
   },
   {
    "id": "1281649",
@@ -385,7 +265,8 @@
    "risultato": "1 - 0",
    "data": "2026-11-04",
    "ora": "21:00",
-   "campo": "RASTIGNANO"
+   "campo": "RASTIGNANO",
+   "n": 3
   },
   {
    "id": "1281650",
@@ -398,7 +279,8 @@
    "risultato": "3 - 1",
    "data": "2026-11-05",
    "ora": "20:15",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 3
   },
   {
    "id": "1281651",
@@ -411,7 +293,8 @@
    "risultato": "7 - 2",
    "data": "2026-11-05",
    "ora": "20:30",
-   "campo": "CASTENASO"
+   "campo": "CASTENASO",
+   "n": 3
   },
   {
    "id": "1281653",
@@ -424,7 +307,8 @@
    "risultato": "5 - 0",
    "data": "2026-11-06",
    "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
+   "campo": "BANZI - RENO CENTESE",
+   "n": 3
   },
   {
    "id": "1281652",
@@ -437,72 +321,8 @@
    "risultato": "2 - 2",
    "data": "2026-11-13",
    "ora": "21:15",
-   "campo": "MARZABOTTO"
-  },
-  {
-   "id": "1281694",
-   "g": 3,
-   "fase": "Ritorno",
-   "casa": "TEAM SPORT WOMEN",
-   "ospite": "SAN GIROLAMO RASTIGNANO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-08",
-   "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
-  },
-  {
-   "id": "1281697",
-   "g": 3,
-   "fase": "Ritorno",
-   "casa": "DON ORIONE BOLOGNA",
-   "ospite": "ATHLETIC CLUB 1969",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-09",
-   "ora": "21:00",
-   "campo": "ZONI"
-  },
-  {
-   "id": "1281695",
-   "g": 3,
-   "fase": "Ritorno",
-   "casa": "ASD UNI.CA FARO PORRETTA",
-   "ospite": "MURRI",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-10",
-   "ora": "20:30",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
-  },
-  {
-   "id": "1281696",
-   "g": 3,
-   "fase": "Ritorno",
-   "casa": "SPORTING PIANORESE",
-   "ospite": "CASTENASO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-11",
-   "ora": "21:15",
-   "campo": "PIANORELLO"
-  },
-  {
-   "id": "1281698",
-   "g": 3,
-   "fase": "Ritorno",
-   "casa": "HSL LEONESSE BLU",
-   "ospite": "SP RENO CENTESE",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-11",
-   "ora": "21:30",
-   "campo": "PIZZOLI"
+   "campo": "MARZABOTTO",
+   "n": 3
   },
   {
    "id": "1281657",
@@ -515,7 +335,8 @@
    "risultato": "2 - 2",
    "data": "2026-11-09",
    "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
+   "campo": "DLF VIA SERLIO",
+   "n": 4
   },
   {
    "id": "1281655",
@@ -528,7 +349,8 @@
    "risultato": "4 - 3",
    "data": "2026-11-09",
    "ora": "21:15",
-   "campo": "PIANORELLO"
+   "campo": "PIANORELLO",
+   "n": 4
   },
   {
    "id": "1281654",
@@ -541,7 +363,8 @@
    "risultato": "1 - 6",
    "data": "2026-11-10",
    "ora": "22:00",
-   "campo": "ZONI"
+   "campo": "ZONI",
+   "n": 4
   },
   {
    "id": "1281656",
@@ -554,7 +377,8 @@
    "risultato": "0 - 0",
    "data": "2026-11-11",
    "ora": "21:00",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 4
   },
   {
    "id": "1281658",
@@ -567,72 +391,8 @@
    "risultato": "1 - 3",
    "data": "2026-11-13",
    "ora": "21:00",
-   "campo": "RASTIGNANO"
-  },
-  {
-   "id": "1281700",
-   "g": 4,
-   "fase": "Ritorno",
-   "casa": "ATHLETIC CLUB 1969",
-   "ospite": "SPORTING PIANORESE",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-15",
-   "ora": "21:15",
-   "campo": "MARZABOTTO"
-  },
-  {
-   "id": "1281702",
-   "g": 4,
-   "fase": "Ritorno",
-   "casa": "MURRI",
-   "ospite": "TEAM SPORT WOMEN",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-18",
-   "ora": "20:15",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
-  },
-  {
-   "id": "1281701",
-   "g": 4,
-   "fase": "Ritorno",
-   "casa": "CASTENASO",
-   "ospite": "ASD UNI.CA FARO PORRETTA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-18",
-   "ora": "20:30",
-   "campo": "CASTENASO"
-  },
-  {
-   "id": "1281703",
-   "g": 4,
-   "fase": "Ritorno",
-   "casa": "HSL LEONESSE BLU",
-   "ospite": "SAN GIROLAMO RASTIGNANO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-18",
-   "ora": "21:30",
-   "campo": "PIZZOLI"
-  },
-  {
-   "id": "1281699",
-   "g": 4,
-   "fase": "Ritorno",
-   "casa": "SP RENO CENTESE",
-   "ospite": "DON ORIONE BOLOGNA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-19",
-   "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
+   "campo": "RASTIGNANO",
+   "n": 4
   },
   {
    "id": "1281661",
@@ -645,7 +405,8 @@
    "risultato": "3 - 2",
    "data": "2026-11-16",
    "ora": "21:15",
-   "campo": "MARZABOTTO"
+   "campo": "MARZABOTTO",
+   "n": 5
   },
   {
    "id": "1281663",
@@ -658,7 +419,8 @@
    "risultato": "1 - 3",
    "data": "2026-11-17",
    "ora": "22:00",
-   "campo": "ZONI"
+   "campo": "ZONI",
+   "n": 5
   },
   {
    "id": "1281659",
@@ -671,7 +433,8 @@
    "risultato": "4 - 1",
    "data": "2026-11-19",
    "ora": "20:15",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 5
   },
   {
    "id": "1281660",
@@ -684,7 +447,8 @@
    "risultato": "2 - 3",
    "data": "2026-11-19",
    "ora": "20:30",
-   "campo": "CASTENASO"
+   "campo": "CASTENASO",
+   "n": 5
   },
   {
    "id": "1281662",
@@ -697,72 +461,8 @@
    "risultato": "4 - 0",
    "data": "2026-11-20",
    "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
-  },
-  {
-   "id": "1281705",
-   "g": 5,
-   "fase": "Ritorno",
-   "casa": "TEAM SPORT WOMEN",
-   "ospite": "CASTENASO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-22",
-   "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
-  },
-  {
-   "id": "1281706",
-   "g": 5,
-   "fase": "Ritorno",
-   "casa": "ASD UNI.CA FARO PORRETTA",
-   "ospite": "ATHLETIC CLUB 1969",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-24",
-   "ora": "20:30",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
-  },
-  {
-   "id": "1281704",
-   "g": 5,
-   "fase": "Ritorno",
-   "casa": "SAN GIROLAMO RASTIGNANO",
-   "ospite": "MURRI",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-24",
-   "ora": "21:00",
-   "campo": "RASTIGNANO"
-  },
-  {
-   "id": "1281707",
-   "g": 5,
-   "fase": "Ritorno",
-   "casa": "SPORTING PIANORESE",
-   "ospite": "SP RENO CENTESE",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-25",
-   "ora": "21:15",
-   "campo": "PIANORELLO"
-  },
-  {
-   "id": "1281708",
-   "g": 5,
-   "fase": "Ritorno",
-   "casa": "HSL LEONESSE BLU",
-   "ospite": "DON ORIONE BOLOGNA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-02-25",
-   "ora": "21:30",
-   "campo": "PIZZOLI"
+   "campo": "BANZI - RENO CENTESE",
+   "n": 5
   },
   {
    "id": "1281665",
@@ -775,7 +475,8 @@
    "risultato": "1 - 3",
    "data": "2026-11-25",
    "ora": "21:15",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 6
   },
   {
    "id": "1281664",
@@ -788,7 +489,8 @@
    "risultato": "8 - 1",
    "data": "2026-11-26",
    "ora": "21:00",
-   "campo": "ZONI"
+   "campo": "ZONI",
+   "n": 6
   },
   {
    "id": "1281666",
@@ -801,7 +503,8 @@
    "risultato": "4 - 3",
    "data": "2026-12-07",
    "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
+   "campo": "DLF VIA SERLIO",
+   "n": 6
   },
   {
    "id": "1281668",
@@ -814,7 +517,8 @@
    "risultato": "",
    "data": "2026-12-16",
    "ora": "21:30",
-   "campo": "PIZZOLI"
+   "campo": "PIZZOLI",
+   "n": 6
   },
   {
    "id": "1281667",
@@ -827,72 +531,8 @@
    "risultato": "",
    "data": "2027-01-13",
    "ora": "21:00",
-   "campo": "RASTIGNANO"
-  },
-  {
-   "id": "1281711",
-   "g": 6,
-   "fase": "Ritorno",
-   "casa": "ATHLETIC CLUB 1969",
-   "ospite": "TEAM SPORT WOMEN",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-01",
-   "ora": "21:15",
-   "campo": "MARZABOTTO"
-  },
-  {
-   "id": "1281713",
-   "g": 6,
-   "fase": "Ritorno",
-   "casa": "MURRI",
-   "ospite": "HSL LEONESSE BLU",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-04",
-   "ora": "20:15",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
-  },
-  {
-   "id": "1281712",
-   "g": 6,
-   "fase": "Ritorno",
-   "casa": "CASTENASO",
-   "ospite": "SAN GIROLAMO RASTIGNANO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-04",
-   "ora": "20:30",
-   "campo": "CASTENASO"
-  },
-  {
-   "id": "1281709",
-   "g": 6,
-   "fase": "Ritorno",
-   "casa": "SPORTING PIANORESE",
-   "ospite": "DON ORIONE BOLOGNA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-04",
-   "ora": "21:15",
-   "campo": "PIANORELLO"
-  },
-  {
-   "id": "1281710",
-   "g": 6,
-   "fase": "Ritorno",
-   "casa": "SP RENO CENTESE",
-   "ospite": "ASD UNI.CA FARO PORRETTA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-05",
-   "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
+   "campo": "RASTIGNANO",
+   "n": 6
   },
   {
    "id": "1281670",
@@ -905,7 +545,8 @@
    "risultato": "3 - 1",
    "data": "2026-11-30",
    "ora": "21:15",
-   "campo": "MARZABOTTO"
+   "campo": "MARZABOTTO",
+   "n": 7
   },
   {
    "id": "1281672",
@@ -918,7 +559,8 @@
    "risultato": "2 - 3",
    "data": "2026-12-01",
    "ora": "21:00",
-   "campo": "ZONI"
+   "campo": "ZONI",
+   "n": 7
   },
   {
    "id": "1281671",
@@ -931,7 +573,8 @@
    "risultato": "0 - 0",
    "data": "2026-12-02",
    "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
+   "campo": "BANZI - RENO CENTESE",
+   "n": 7
   },
   {
    "id": "1281669",
@@ -944,7 +587,8 @@
    "risultato": "0 - 2",
    "data": "2026-12-03",
    "ora": "20:30",
-   "campo": "CASTENASO"
+   "campo": "CASTENASO",
+   "n": 7
   },
   {
    "id": "1281673",
@@ -957,72 +601,8 @@
    "risultato": "",
    "data": "2027-01-14",
    "ora": "21:15",
-   "campo": "PIANORELLO"
-  },
-  {
-   "id": "1281716",
-   "g": 7,
-   "fase": "Ritorno",
-   "casa": "TEAM SPORT WOMEN",
-   "ospite": "SP RENO CENTESE",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-08",
-   "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
-  },
-  {
-   "id": "1281717",
-   "g": 7,
-   "fase": "Ritorno",
-   "casa": "ASD UNI.CA FARO PORRETTA",
-   "ospite": "DON ORIONE BOLOGNA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-10",
-   "ora": "20:30",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
-  },
-  {
-   "id": "1281715",
-   "g": 7,
-   "fase": "Ritorno",
-   "casa": "SAN GIROLAMO RASTIGNANO",
-   "ospite": "ATHLETIC CLUB 1969",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-10",
-   "ora": "21:00",
-   "campo": "RASTIGNANO"
-  },
-  {
-   "id": "1281714",
-   "g": 7,
-   "fase": "Ritorno",
-   "casa": "MURRI",
-   "ospite": "CASTENASO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-11",
-   "ora": "20:15",
-   "campo": "CALDERARA"
-  },
-  {
-   "id": "1281718",
-   "g": 7,
-   "fase": "Ritorno",
-   "casa": "HSL LEONESSE BLU",
-   "ospite": "SPORTING PIANORESE",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-11",
-   "ora": "21:30",
-   "campo": "PIZZOLI"
+   "campo": "PIANORELLO",
+   "n": 7
   },
   {
    "id": "1281674",
@@ -1035,7 +615,8 @@
    "risultato": "4 - 0",
    "data": "",
    "ora": "",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 8
   },
   {
    "id": "1281677",
@@ -1048,7 +629,8 @@
    "risultato": "",
    "data": "",
    "ora": "",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 8
   },
   {
    "id": "1281676",
@@ -1061,7 +643,8 @@
    "risultato": "0 - 3",
    "data": "2026-12-09",
    "ora": "21:00",
-   "campo": "RASTIGNANO"
+   "campo": "RASTIGNANO",
+   "n": 8
   },
   {
    "id": "1281678",
@@ -1074,7 +657,8 @@
    "risultato": "3 - 0",
    "data": "2026-12-10",
    "ora": "21:30",
-   "campo": "PIZZOLI"
+   "campo": "PIZZOLI",
+   "n": 8
   },
   {
    "id": "1281675",
@@ -1087,72 +671,8 @@
    "risultato": "14 - 0",
    "data": "2026-12-14",
    "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
-  },
-  {
-   "id": "1281722",
-   "g": 8,
-   "fase": "Ritorno",
-   "casa": "ATHLETIC CLUB 1969",
-   "ospite": "MURRI",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-15",
-   "ora": "21:15",
-   "campo": "MARZABOTTO"
-  },
-  {
-   "id": "1281720",
-   "g": 8,
-   "fase": "Ritorno",
-   "casa": "DON ORIONE BOLOGNA",
-   "ospite": "TEAM SPORT WOMEN",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-16",
-   "ora": "21:00",
-   "campo": "ZONI"
-  },
-  {
-   "id": "1281723",
-   "g": 8,
-   "fase": "Ritorno",
-   "casa": "CASTENASO",
-   "ospite": "HSL LEONESSE BLU",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-18",
-   "ora": "20:30",
-   "campo": "CASTENASO"
-  },
-  {
-   "id": "1281719",
-   "g": 8,
-   "fase": "Ritorno",
-   "casa": "SPORTING PIANORESE",
-   "ospite": "ASD UNI.CA FARO PORRETTA",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-18",
-   "ora": "21:15",
-   "campo": "PIANORELLO"
-  },
-  {
-   "id": "1281721",
-   "g": 8,
-   "fase": "Ritorno",
-   "casa": "SP RENO CENTESE",
-   "ospite": "SAN GIROLAMO RASTIGNANO",
-   "gc": null,
-   "go": null,
-   "risultato": "",
-   "data": "2027-03-19",
-   "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
+   "campo": "DLF VIA SERLIO",
+   "n": 8
   },
   {
    "id": "1281679",
@@ -1165,7 +685,8 @@
    "risultato": "",
    "data": "2027-01-18",
    "ora": "21:15",
-   "campo": "MARZABOTTO"
+   "campo": "MARZABOTTO",
+   "n": 9
   },
   {
    "id": "1281681",
@@ -1178,7 +699,8 @@
    "risultato": "",
    "data": "2027-01-19",
    "ora": "21:00",
-   "campo": "ZONI"
+   "campo": "ZONI",
+   "n": 9
   },
   {
    "id": "1281682",
@@ -1191,7 +713,8 @@
    "risultato": "",
    "data": "2027-01-21",
    "ora": "21:15",
-   "campo": "PIANORELLO"
+   "campo": "PIANORELLO",
+   "n": 9
   },
   {
    "id": "1281683",
@@ -1204,7 +727,8 @@
    "risultato": "",
    "data": "2027-01-21",
    "ora": "21:30",
-   "campo": "PIZZOLI"
+   "campo": "PIZZOLI",
+   "n": 9
   },
   {
    "id": "1281680",
@@ -1217,7 +741,568 @@
    "risultato": "",
    "data": "2027-01-22",
    "ora": "20:30",
-   "campo": "BANZI - RENO CENTESE"
+   "campo": "BANZI - RENO CENTESE",
+   "n": 9
+  },
+  {
+   "id": "1281686",
+   "g": 1,
+   "fase": "Ritorno",
+   "casa": "DON ORIONE BOLOGNA",
+   "ospite": "MURRI",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-01-26",
+   "ora": "21:00",
+   "campo": "ZONI",
+   "n": 10
+  },
+  {
+   "id": "1281684",
+   "g": 1,
+   "fase": "Ritorno",
+   "casa": "ASD UNI.CA FARO PORRETTA",
+   "ospite": "TEAM SPORT WOMEN",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-01-27",
+   "ora": "20:30",
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 10
+  },
+  {
+   "id": "1281685",
+   "g": 1,
+   "fase": "Ritorno",
+   "casa": "SPORTING PIANORESE",
+   "ospite": "SAN GIROLAMO RASTIGNANO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-01-28",
+   "ora": "21:15",
+   "campo": "PIANORELLO",
+   "n": 10
+  },
+  {
+   "id": "1281688",
+   "g": 1,
+   "fase": "Ritorno",
+   "casa": "HSL LEONESSE BLU",
+   "ospite": "ATHLETIC CLUB 1969",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-01-28",
+   "ora": "21:30",
+   "campo": "PIZZOLI",
+   "n": 10
+  },
+  {
+   "id": "1281687",
+   "g": 1,
+   "fase": "Ritorno",
+   "casa": "SP RENO CENTESE",
+   "ospite": "CASTENASO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-01-29",
+   "ora": "20:30",
+   "campo": "BANZI - RENO CENTESE",
+   "n": 10
+  },
+  {
+   "id": "1281693",
+   "g": 2,
+   "fase": "Ritorno",
+   "casa": "TEAM SPORT WOMEN",
+   "ospite": "HSL LEONESSE BLU",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-01",
+   "ora": "21:00",
+   "campo": "DLF VIA SERLIO",
+   "n": 11
+  },
+  {
+   "id": "1281689",
+   "g": 2,
+   "fase": "Ritorno",
+   "casa": "ATHLETIC CLUB 1969",
+   "ospite": "SP RENO CENTESE",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-01",
+   "ora": "21:15",
+   "campo": "MARZABOTTO",
+   "n": 11
+  },
+  {
+   "id": "1281690",
+   "g": 2,
+   "fase": "Ritorno",
+   "casa": "DON ORIONE BOLOGNA",
+   "ospite": "CASTENASO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-02",
+   "ora": "21:00",
+   "campo": "ZONI",
+   "n": 11
+  },
+  {
+   "id": "1281692",
+   "g": 2,
+   "fase": "Ritorno",
+   "casa": "SAN GIROLAMO RASTIGNANO",
+   "ospite": "ASD UNI.CA FARO PORRETTA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-03",
+   "ora": "21:00",
+   "campo": "RASTIGNANO",
+   "n": 11
+  },
+  {
+   "id": "1281691",
+   "g": 2,
+   "fase": "Ritorno",
+   "casa": "MURRI",
+   "ospite": "SPORTING PIANORESE",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-04",
+   "ora": "20:15",
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 11
+  },
+  {
+   "id": "1281694",
+   "g": 3,
+   "fase": "Ritorno",
+   "casa": "TEAM SPORT WOMEN",
+   "ospite": "SAN GIROLAMO RASTIGNANO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-08",
+   "ora": "21:00",
+   "campo": "DLF VIA SERLIO",
+   "n": 12
+  },
+  {
+   "id": "1281697",
+   "g": 3,
+   "fase": "Ritorno",
+   "casa": "DON ORIONE BOLOGNA",
+   "ospite": "ATHLETIC CLUB 1969",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-09",
+   "ora": "21:00",
+   "campo": "ZONI",
+   "n": 12
+  },
+  {
+   "id": "1281695",
+   "g": 3,
+   "fase": "Ritorno",
+   "casa": "ASD UNI.CA FARO PORRETTA",
+   "ospite": "MURRI",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-10",
+   "ora": "20:30",
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 12
+  },
+  {
+   "id": "1281696",
+   "g": 3,
+   "fase": "Ritorno",
+   "casa": "SPORTING PIANORESE",
+   "ospite": "CASTENASO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-11",
+   "ora": "21:15",
+   "campo": "PIANORELLO",
+   "n": 12
+  },
+  {
+   "id": "1281698",
+   "g": 3,
+   "fase": "Ritorno",
+   "casa": "HSL LEONESSE BLU",
+   "ospite": "SP RENO CENTESE",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-11",
+   "ora": "21:30",
+   "campo": "PIZZOLI",
+   "n": 12
+  },
+  {
+   "id": "1281700",
+   "g": 4,
+   "fase": "Ritorno",
+   "casa": "ATHLETIC CLUB 1969",
+   "ospite": "SPORTING PIANORESE",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-15",
+   "ora": "21:15",
+   "campo": "MARZABOTTO",
+   "n": 13
+  },
+  {
+   "id": "1281702",
+   "g": 4,
+   "fase": "Ritorno",
+   "casa": "MURRI",
+   "ospite": "TEAM SPORT WOMEN",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-18",
+   "ora": "20:15",
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 13
+  },
+  {
+   "id": "1281701",
+   "g": 4,
+   "fase": "Ritorno",
+   "casa": "CASTENASO",
+   "ospite": "ASD UNI.CA FARO PORRETTA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-18",
+   "ora": "20:30",
+   "campo": "CASTENASO",
+   "n": 13
+  },
+  {
+   "id": "1281703",
+   "g": 4,
+   "fase": "Ritorno",
+   "casa": "HSL LEONESSE BLU",
+   "ospite": "SAN GIROLAMO RASTIGNANO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-18",
+   "ora": "21:30",
+   "campo": "PIZZOLI",
+   "n": 13
+  },
+  {
+   "id": "1281699",
+   "g": 4,
+   "fase": "Ritorno",
+   "casa": "SP RENO CENTESE",
+   "ospite": "DON ORIONE BOLOGNA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-19",
+   "ora": "20:30",
+   "campo": "BANZI - RENO CENTESE",
+   "n": 13
+  },
+  {
+   "id": "1281705",
+   "g": 5,
+   "fase": "Ritorno",
+   "casa": "TEAM SPORT WOMEN",
+   "ospite": "CASTENASO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-22",
+   "ora": "21:00",
+   "campo": "DLF VIA SERLIO",
+   "n": 14
+  },
+  {
+   "id": "1281706",
+   "g": 5,
+   "fase": "Ritorno",
+   "casa": "ASD UNI.CA FARO PORRETTA",
+   "ospite": "ATHLETIC CLUB 1969",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-24",
+   "ora": "20:30",
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 14
+  },
+  {
+   "id": "1281704",
+   "g": 5,
+   "fase": "Ritorno",
+   "casa": "SAN GIROLAMO RASTIGNANO",
+   "ospite": "MURRI",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-24",
+   "ora": "21:00",
+   "campo": "RASTIGNANO",
+   "n": 14
+  },
+  {
+   "id": "1281707",
+   "g": 5,
+   "fase": "Ritorno",
+   "casa": "SPORTING PIANORESE",
+   "ospite": "SP RENO CENTESE",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-25",
+   "ora": "21:15",
+   "campo": "PIANORELLO",
+   "n": 14
+  },
+  {
+   "id": "1281708",
+   "g": 5,
+   "fase": "Ritorno",
+   "casa": "HSL LEONESSE BLU",
+   "ospite": "DON ORIONE BOLOGNA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-02-25",
+   "ora": "21:30",
+   "campo": "PIZZOLI",
+   "n": 14
+  },
+  {
+   "id": "1281711",
+   "g": 6,
+   "fase": "Ritorno",
+   "casa": "ATHLETIC CLUB 1969",
+   "ospite": "TEAM SPORT WOMEN",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-01",
+   "ora": "21:15",
+   "campo": "MARZABOTTO",
+   "n": 15
+  },
+  {
+   "id": "1281713",
+   "g": 6,
+   "fase": "Ritorno",
+   "casa": "MURRI",
+   "ospite": "HSL LEONESSE BLU",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-04",
+   "ora": "20:15",
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 15
+  },
+  {
+   "id": "1281712",
+   "g": 6,
+   "fase": "Ritorno",
+   "casa": "CASTENASO",
+   "ospite": "SAN GIROLAMO RASTIGNANO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-04",
+   "ora": "20:30",
+   "campo": "CASTENASO",
+   "n": 15
+  },
+  {
+   "id": "1281709",
+   "g": 6,
+   "fase": "Ritorno",
+   "casa": "SPORTING PIANORESE",
+   "ospite": "DON ORIONE BOLOGNA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-04",
+   "ora": "21:15",
+   "campo": "PIANORELLO",
+   "n": 15
+  },
+  {
+   "id": "1281710",
+   "g": 6,
+   "fase": "Ritorno",
+   "casa": "SP RENO CENTESE",
+   "ospite": "ASD UNI.CA FARO PORRETTA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-05",
+   "ora": "20:30",
+   "campo": "BANZI - RENO CENTESE",
+   "n": 15
+  },
+  {
+   "id": "1281716",
+   "g": 7,
+   "fase": "Ritorno",
+   "casa": "TEAM SPORT WOMEN",
+   "ospite": "SP RENO CENTESE",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-08",
+   "ora": "21:00",
+   "campo": "DLF VIA SERLIO",
+   "n": 16
+  },
+  {
+   "id": "1281717",
+   "g": 7,
+   "fase": "Ritorno",
+   "casa": "ASD UNI.CA FARO PORRETTA",
+   "ospite": "DON ORIONE BOLOGNA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-10",
+   "ora": "20:30",
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 16
+  },
+  {
+   "id": "1281715",
+   "g": 7,
+   "fase": "Ritorno",
+   "casa": "SAN GIROLAMO RASTIGNANO",
+   "ospite": "ATHLETIC CLUB 1969",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-10",
+   "ora": "21:00",
+   "campo": "RASTIGNANO",
+   "n": 16
+  },
+  {
+   "id": "1281714",
+   "g": 7,
+   "fase": "Ritorno",
+   "casa": "MURRI",
+   "ospite": "CASTENASO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-11",
+   "ora": "20:15",
+   "campo": "CALDERARA",
+   "n": 16
+  },
+  {
+   "id": "1281718",
+   "g": 7,
+   "fase": "Ritorno",
+   "casa": "HSL LEONESSE BLU",
+   "ospite": "SPORTING PIANORESE",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-11",
+   "ora": "21:30",
+   "campo": "PIZZOLI",
+   "n": 16
+  },
+  {
+   "id": "1281722",
+   "g": 8,
+   "fase": "Ritorno",
+   "casa": "ATHLETIC CLUB 1969",
+   "ospite": "MURRI",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-15",
+   "ora": "21:15",
+   "campo": "MARZABOTTO",
+   "n": 17
+  },
+  {
+   "id": "1281720",
+   "g": 8,
+   "fase": "Ritorno",
+   "casa": "DON ORIONE BOLOGNA",
+   "ospite": "TEAM SPORT WOMEN",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-16",
+   "ora": "21:00",
+   "campo": "ZONI",
+   "n": 17
+  },
+  {
+   "id": "1281723",
+   "g": 8,
+   "fase": "Ritorno",
+   "casa": "CASTENASO",
+   "ospite": "HSL LEONESSE BLU",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-18",
+   "ora": "20:30",
+   "campo": "CASTENASO",
+   "n": 17
+  },
+  {
+   "id": "1281719",
+   "g": 8,
+   "fase": "Ritorno",
+   "casa": "SPORTING PIANORESE",
+   "ospite": "ASD UNI.CA FARO PORRETTA",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-18",
+   "ora": "21:15",
+   "campo": "PIANORELLO",
+   "n": 17
+  },
+  {
+   "id": "1281721",
+   "g": 8,
+   "fase": "Ritorno",
+   "casa": "SP RENO CENTESE",
+   "ospite": "SAN GIROLAMO RASTIGNANO",
+   "gc": null,
+   "go": null,
+   "risultato": "",
+   "data": "2027-03-19",
+   "ora": "20:30",
+   "campo": "BANZI - RENO CENTESE",
+   "n": 17
   },
   {
    "id": "1281727",
@@ -1230,7 +1315,8 @@
    "risultato": "",
    "data": "2027-03-22",
    "ora": "21:00",
-   "campo": "DLF VIA SERLIO"
+   "campo": "DLF VIA SERLIO",
+   "n": 18
   },
   {
    "id": "1281728",
@@ -1243,7 +1329,8 @@
    "risultato": "",
    "data": "2027-03-24",
    "ora": "20:30",
-   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME"
+   "campo": "SINTETICO FRATELLI BETTUCCHI PORRETTA TERME",
+   "n": 18
   },
   {
    "id": "1281726",
@@ -1256,7 +1343,8 @@
    "risultato": "",
    "data": "2027-03-24",
    "ora": "21:00",
-   "campo": "RASTIGNANO"
+   "campo": "RASTIGNANO",
+   "n": 18
   },
   {
    "id": "1281725",
@@ -1269,7 +1357,8 @@
    "risultato": "",
    "data": "2027-04-01",
    "ora": "20:15",
-   "campo": "STADIO CEVENINI SAN LAZZARO"
+   "campo": "STADIO CEVENINI SAN LAZZARO",
+   "n": 18
   },
   {
    "id": "1281724",
@@ -1282,9 +1371,10 @@
    "risultato": "",
    "data": "2027-04-01",
    "ora": "20:30",
-   "campo": "CASTENASO"
+   "campo": "CASTENASO",
+   "n": 18
   }
  ],
- "aggiornato": "2026-12-16T08:14",
- "controllato": "2026-12-16T08:14"
+ "aggiornato": "2026-12-16T08:15",
+ "controllato": "2026-12-16T08:15"
 }
