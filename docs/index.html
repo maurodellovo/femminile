@@ -52,12 +52,20 @@ tr.me td{background:var(--me);font-weight:700}
 .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .frec{font:inherit;font-size:26px;line-height:1;width:36px;height:42px;border:0;border-radius:10px;background:var(--card);color:var(--acc);cursor:pointer}
 .frec:disabled{opacity:.3}
+header{position:relative}
+.campana{position:absolute;right:14px;top:14px;font-size:22px;text-decoration:none;background:rgba(255,255,255,.18);border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+.passi{margin:8px 0 0;padding-left:20px;line-height:1.5}
+.passi li{margin-bottom:6px}
+textarea.codice{width:100%;height:90px;font:12px monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--bg);color:inherit;margin:8px 0}
+.btn.pieno{background:var(--acc);color:#fff;border-color:var(--acc)}
+.avviso{color:var(--ko);font-weight:600}
 footer{text-align:center;font-size:12px;color:var(--mut);padding:10px 0 30px}
 footer a{color:inherit}
 </style>
 </head>
 <body>
 <header>
+  <a href="#notifiche" class="campana" aria-label="Notifiche">🔔</a>
   <h1>⚽ Femminile</h1>
   <p id="sotto">Calcio a 8 – Fun League · UISP Bologna</p>
   <nav>
@@ -70,6 +78,7 @@ footer a{color:inherit}
   <section id="reno"></section>
   <section id="partite" hidden></section>
   <section id="classifica" hidden></section>
+  <section id="notifiche" hidden></section>
 </main>
 <footer id="piede"></footer>
 <script>
@@ -134,7 +143,57 @@ function renderPartite(){
     const on=document.querySelector('.chip.on'),c=$('#chips');if(on)c.scrollLeft=on.offsetLeft-c.clientWidth/2+on.clientWidth/2;
   }
 }
-const viste={reno:renderReno,partite:renderPartite,classifica:()=>{$('#classifica').innerHTML=`<div class="card"><h2>Classifica</h2>${tabClassifica()}</div>`}};
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const da64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const SEGRETI='https://github.com/maurodellovo/femminile/settings/secrets/actions';
+let swReg=null;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});
+async function statoNotifiche(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!window.isSecureContext)return {ok:false};
+  const reg=swReg||await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription();
+  let k=null;try{k=JSON.parse(localStorage.getItem('femm_vapid'))}catch(_){}
+  return {ok:true,reg,sub,k,perm:Notification.permission};
+}
+async function attivaNotifiche(){
+  const st=await statoNotifiche();
+  if(!st.ok){alert('Questo browser non supporta le notifiche: apri l\'app da Chrome.');return}
+  if(await Notification.requestPermission()!=='granted'){renderNotifiche('Permesso negato: abilita le notifiche per questo sito nelle impostazioni di Chrome.');return}
+  let {sub,k,reg}=st;
+  if(!k){
+    if(sub)await sub.unsubscribe();sub=null;
+    const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);
+    const jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);
+    k={d:jwk.d,pub:b64u(await crypto.subtle.exportKey('raw',kp.publicKey))};
+    try{localStorage.setItem('femm_vapid',JSON.stringify(k))}catch(_){}
+  }
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:da64u(k.pub)});
+  renderNotifiche();
+}
+async function renderNotifiche(errore){
+  const st=await statoNotifiche();
+  const el=$('#notifiche');
+  if(!st.ok){el.innerHTML='<div class="card"><h2>🔔 Notifiche</h2><p>Questo browser non supporta le notifiche. Apri l\'app da Chrome e aggiungila alla schermata Home.</p></div>';return}
+  const attive=st.sub&&st.k&&st.perm==='granted';
+  const codice=attive?JSON.stringify({sub:st.sub.toJSON(),d:st.k.d,pub:st.k.pub}):'';
+  el.innerHTML=`<div class="card"><h2>🔔 Notifiche dei risultati</h2>
+    <p class="muted">Quando escono risultati nuovi (controllo alle 7:30, 11:00, 14:30 e 18:00) arriva una notifica con tutte le partite aggiornate.</p>
+    ${errore?`<p class="avviso">${esc(errore)}</p>`:''}
+    ${attive?`<p><b>✅ Questo telefono è iscritto.</b> Se non l'hai già fatto, salva il codice su GitHub:</p>
+      <ol class="passi">
+        <li>Premi <b>Copia codice</b>.</li>
+        <li>Premi <b>Apri GitHub</b> → <b>New repository secret</b> (se PUSH esiste già, apri PUSH e premi la matita).</li>
+        <li>In <b>Name</b> scrivi <b>PUSH</b>, in <b>Secret</b> incolla il codice e premi <b>Add secret</b>.</li>
+      </ol>
+      <textarea class="codice" readonly id="codice">${esc(codice)}</textarea>
+      <div class="bar"><button class="btn pieno" id="copia">Copia codice</button><a class="btn" href="${SEGRETI}" target="_blank" rel="noopener" style="text-decoration:none">Apri GitHub</a></div>
+      <p class="muted">Il codice contiene la chiave per scrivere a questo telefono: non condividerlo. Se cancelli i dati di Chrome o reinstalli l'app, torna qui e salva il codice nuovo.</p>`
+    :`<div class="bar"><button class="btn pieno" id="attiva">Attiva notifiche</button></div>`}
+  </div>`;
+  $('#attiva')&&($('#attiva').onclick=()=>attivaNotifiche().catch(e=>renderNotifiche('Errore: '+e.message)));
+  $('#copia')&&($('#copia').onclick=async()=>{try{await navigator.clipboard.writeText(codice)}catch(_){const t=$('#codice');t.select();document.execCommand('copy')}$('#copia').textContent='Copiato ✓'});
+}
+const viste={notifiche:()=>renderNotifiche(),reno:renderReno,partite:renderPartite,classifica:()=>{$('#classifica').innerHTML=`<div class="card"><h2>Classifica</h2>${tabClassifica()}</div>`}};
 function route(){
   const v=viste[location.hash.slice(1)]?location.hash.slice(1):'reno';
   for(const k in viste)$('#'+k).hidden=k!==v;

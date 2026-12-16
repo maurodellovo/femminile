@@ -112,6 +112,15 @@ def main():
     dati["controllato"] = dt.datetime.now(ROMA).strftime("%Y-%m-%dT%H:%M")
     with open(USCITA, "w", encoding="utf-8") as f:
         json.dump(dati, f, ensure_ascii=False, indent=1)
+
+    # risultati nuovi o cambiati rispetto all'ultimo salvataggio (per le notifiche)
+    if os.environ.get("NOVITA") and vecchi.get("partite"):
+        prima = {p["id"]: p for p in vecchi["partite"]}
+        novita = [p for p in dati["partite"] if p["gc"] is not None
+                  and (p["id"] not in prima or (prima[p["id"]]["gc"], prima[p["id"]]["go"]) != (p["gc"], p["go"]))]
+        with open(os.environ["NOVITA"], "w", encoding="utf-8") as f:
+            json.dump(novita, f, ensure_ascii=False)
+        print(f"{len(novita)} risultati nuovi")
     print(f"{len(classifica)} squadre, {len(partite)} partite, cambiato={cambiato}")
 
 

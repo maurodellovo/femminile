@@ -10,6 +10,11 @@ on:
     - cron: "30 5,12 * * *"   # ora legale: 7:30 e 14:30
     - cron: "0 9,16 * * *"    # ora legale: 11:00 e 18:00
   workflow_dispatch:
+    inputs:
+      prova:
+        description: "Manda solo una notifica di prova"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["scripts/**", ".github/workflows/aggiorna.yml"]
@@ -25,6 +30,8 @@ jobs:
   aggiorna:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      NOVITA: /tmp/novita.json
     steps:
       - name: Orario
         id: ora
@@ -48,11 +55,18 @@ jobs:
           python-version: "3.12"
       - if: steps.ora.outputs.ok == 'true'
         run: pip install -q -r requirements.txt
-      - if: steps.ora.outputs.ok == 'true'
+      - if: steps.ora.outputs.ok == 'true' && inputs.prova == true
+        name: Notifica di prova
+        env:
+          PUSH: ${{ secrets.PUSH }}
+          PROVA: "true"
+        run: python scripts/notifica.py
+      - if: steps.ora.outputs.ok == 'true' && inputs.prova != true
         name: Scarica calendario e classifica
         run: python scripts/femminile.py
-      - if: steps.ora.outputs.ok == 'true'
+      - if: steps.ora.outputs.ok == 'true' && inputs.prova != true
         name: Salva
+        id: salva
         run: |
           git config user.name "aggiornamento-automatico"
           git config user.email "actions@users.noreply.github.com"
@@ -67,3 +81,8 @@ jobs:
             sleep $((tentativo * 5))
           done
           exit 1
+      - if: steps.ora.outputs.ok == 'true' && inputs.prova != true && steps.salva.outcome == 'success'
+        name: Notifica i risultati nuovi
+        env:
+          PUSH: ${{ secrets.PUSH }}
+        run: python scripts/notifica.py
