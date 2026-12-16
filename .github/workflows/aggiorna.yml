@@ -2,7 +2,13 @@ name: Aggiorna femminile
 
 on:
   schedule:
-    - cron: "23 6,12,18,22 * * *"   # UTC: circa 7, 13, 19, 23 ora italiana (in inverno)
+    # Ora italiana: 7:30, 11:00, 14:30, 18:00 tutto l'anno.
+    # Le cron sono in UTC: ci sono sia gli orari dell'ora solare sia quelli dell'ora legale,
+    # e il passo "Orario" lascia proseguire solo quelli giusti per la stagione.
+    - cron: "30 6,13 * * *"   # ora solare: 7:30 e 14:30
+    - cron: "0 10,17 * * *"   # ora solare: 11:00 e 18:00
+    - cron: "30 5,12 * * *"   # ora legale: 7:30 e 14:30
+    - cron: "0 9,16 * * *"    # ora legale: 11:00 e 18:00
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,14 +26,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Orario
+        id: ora
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          ok=true
+          if [ -n "$CRON" ]; then
+            off=$(TZ=Europe/Rome date +%z)
+            case "$off|$CRON" in
+              "+0100|30 6,13 * * *"|"+0100|0 10,17 * * *"|"+0200|30 5,12 * * *"|"+0200|0 9,16 * * *") ;;
+              *) ok=false; echo "Orario non della stagione corrente ($off, $CRON): salto" ;;
+            esac
+          fi
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+      - if: steps.ora.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.ora.outputs.ok == 'true'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q -r requirements.txt
-      - name: Scarica calendario e classifica
+      - if: steps.ora.outputs.ok == 'true'
+        run: pip install -q -r requirements.txt
+      - if: steps.ora.outputs.ok == 'true'
+        name: Scarica calendario e classifica
         run: python scripts/femminile.py
-      - name: Salva
+      - if: steps.ora.outputs.ok == 'true'
+        name: Salva
         run: |
           git config user.name "aggiornamento-automatico"
           git config user.email "actions@users.noreply.github.com"
