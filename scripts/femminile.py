@@ -88,6 +88,11 @@ def main():
         if not nuove or len(partite) == prima and n > 1:
             break
 
+    # numerazione unica delle giornate: il ritorno continua dopo l'ultima giornata d'andata
+    max_andata = max([p["g"] for p in partite.values() if p["fase"].lower() == "andata"] or [0])
+    for p in partite.values():
+        p["n"] = p["g"] + (max_andata if p["fase"].lower() == "ritorno" else 0)
+
     if not classifica or not partite:
         sys.exit("Dati non trovati: forse il sito è cambiato")
 
@@ -97,7 +102,7 @@ def main():
         "torneo": voce.strip() if voce else "Campionato femminile UISP Bologna",
         "fonte": PAGINA,
         "classifica": classifica,
-        "partite": sorted(partite.values(), key=lambda p: (p["g"], p["data"], p["ora"])),
+        "partite": sorted(partite.values(), key=lambda p: (p["n"], p["data"], p["ora"])),
     }
     vecchi = {}
     if os.path.exists(USCITA):

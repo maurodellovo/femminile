@@ -70,6 +70,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nome=s=>String(s).toLowerCase().replace(/(^|[\s.'-])\p{L}/gu,m=>m.toUpperCase()).replace(/\bSp\b/,'SP').replace(/\bAsd\b/,'ASD').replace(/\bHsl\b/,'HSL');
 const oggi=new Date().toISOString().slice(0,10);
+const gior=p=>`${p.g}ª giornata${p.fase?' · '+p.fase.toLowerCase():''}`;
 const giocata=p=>p.gc!=null&&p.go!=null;
 const dataIt=(d,o)=>d?new Date(d+'T12:00:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'})+(o?' ore '+o:''):'data da definire';
 function esito(p){if(!giocata(p))return '';const mio=p.casa===ME?p.gc:p.go,loro=p.casa===ME?p.go:p.gc;return mio>loro?'V':mio<loro?'P':'N'}
@@ -90,16 +91,17 @@ function renderReno(){
   const fatte=mie.filter(giocata),prossime=mie.filter(p=>!giocata(p)).sort((a,b)=>(a.data||'9').localeCompare(b.data||'9'));
   const pos=D.classifica.findIndex(r=>r.squadra===ME),r=D.classifica[pos];
   $('#reno').innerHTML=
-    (prossime[0]?`<div class="card next"><h2>Prossima partita · ${prossime[0].g}ª giornata</h2>${riga(prossime[0])}</div>`:'')+
+    (prossime[0]?`<div class="card next"><h2>Prossima partita · ${gior(prossime[0])}</h2>${riga(prossime[0])}</div>`:'')+
     (r?`<div class="card"><h2>${pos+1}° posto · ${r.pt} punti</h2><p class="muted">${r.g} giocate · ${r.v} vinte · ${r.n} pareggiate · ${r.p} perse · gol ${r.gf}:${r.gs}</p></div>`:'')+
-    `<div class="card"><h2>Risultati</h2>${fatte.slice().reverse().map(p=>`<div class="gr"><span class="esito ${esito(p)}">${esito(p)}</span> ${p.g}ª giornata</div>${riga(p)}`).join('')||'<p class="muted">Nessuna partita giocata.</p>'}</div>`+
-    (prossime.length>1?`<div class="card"><h2>Prossime</h2>${prossime.slice(1).map(p=>`<div class="gr">${p.g}ª giornata</div>${riga(p)}`).join('')}</div>`:'');
+    `<div class="card"><h2>Risultati</h2>${fatte.slice().reverse().map(p=>`<div class="gr"><span class="esito ${esito(p)}">${esito(p)}</span> ${gior(p)}</div>${riga(p)}`).join('')||'<p class="muted">Nessuna partita giocata.</p>'}</div>`+
+    (prossime.length>1?`<div class="card"><h2>Prossime</h2>${prossime.slice(1).map(p=>`<div class="gr">${gior(p)}</div>${riga(p)}`).join('')}</div>`:'');
 }
 function renderPartite(){
   const L=D.partite.filter(p=>!soloReno||p.casa===ME||p.ospite===ME);
-  const g=[...new Set(L.map(p=>p.g))].sort((a,b)=>a-b);
+  const g=[...new Set(L.map(p=>p.n??p.g))].sort((a,b)=>a-b);
   $('#partite').innerHTML=`<div class="bar"><button class="btn" id="tutte" aria-pressed="${!soloReno}">Tutte</button><button class="btn" id="mie" aria-pressed="${soloReno}">Solo Reno Centese</button></div>`+
-    g.map(n=>{const P=L.filter(p=>p.g===n);return `<div class="card"><h2>${n}ª giornata${P[0].fase?' · '+esc(P[0].fase):''}</h2>${P.map(riga).join('')}</div>`}).join('');
+    g.map(n=>{const P=L.filter(p=>(p.n??p.g)===n);return `<div class="card" id="g${n}"><h2>${gior(P[0])}</h2>${P.map(riga).join('')}</div>`}).join('');
+  const prima=L.find(p=>!giocata(p));if(prima&&!renderPartite.fatto){renderPartite.fatto=1;setTimeout(()=>document.getElementById('g'+(prima.n??prima.g))?.scrollIntoView(),50)}
   $('#tutte').onclick=()=>{soloReno=false;renderPartite()};$('#mie').onclick=()=>{soloReno=true;renderPartite()};
 }
 const viste={reno:renderReno,partite:renderPartite,classifica:()=>{$('#classifica').innerHTML=`<div class="card"><h2>Classifica</h2>${tabClassifica()}</div>`}};
