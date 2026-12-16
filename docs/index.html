@@ -148,50 +148,56 @@ const da64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.
 const SEGRETI='https://github.com/maurodellovo/femminile/settings/secrets/actions';
 let swReg=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{});
+const NUOVA_ISCR='https://github.com/maurodellovo/femminile/issues/new';
+const ugualiChiavi=(a,b)=>{if(!a||!b)return false;a=new Uint8Array(a);if(a.length!==b.length)return false;return a.every((x,i)=>x===b[i])};
 async function statoNotifiche(){
   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!window.isSecureContext)return {ok:false};
   const reg=swReg||await navigator.serviceWorker.ready;
-  const sub=await reg.pushManager.getSubscription();
-  let k=null;try{k=JSON.parse(localStorage.getItem('femm_vapid'))}catch(_){}
-  return {ok:true,reg,sub,k,perm:Notification.permission};
+  const [sub,vapid,iscr]=await Promise.all([reg.pushManager.getSubscription(),
+    fetch('vapid.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('iscrizioni.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[])]);
+  const pub=vapid&&vapid.pub?da64u(vapid.pub):null;
+  const buona=sub&&pub&&ugualiChiavi(sub.options.applicationServerKey,pub);
+  const registrata=buona&&(iscr.some(x=>x.endpoint===sub.endpoint)||vapid.principale===sub.endpoint);
+  return {ok:true,reg,sub,pub,buona,registrata,perm:Notification.permission};
+}
+function apriRegistrazione(sub){
+  const j=sub.toJSON(),corpo=JSON.stringify({endpoint:j.endpoint,keys:j.keys});
+  const disp=/Android/i.test(navigator.userAgent)?'Android':'altro dispositivo';
+  location.href=`${NUOVA_ISCR}?title=${encodeURIComponent('Iscrizione notifiche · '+disp)}&body=${encodeURIComponent(corpo)}`;
 }
 async function attivaNotifiche(){
   const st=await statoNotifiche();
   if(!st.ok){alert('Questo browser non supporta le notifiche: apri l\'app da Chrome.');return}
+  if(!st.pub){renderNotifiche('Chiave delle notifiche non ancora disponibile: riprova più tardi.');return}
   if(await Notification.requestPermission()!=='granted'){renderNotifiche('Permesso negato: abilita le notifiche per questo sito nelle impostazioni di Chrome.');return}
-  let {sub,k,reg}=st;
-  if(!k){
-    if(sub)await sub.unsubscribe();sub=null;
-    const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);
-    const jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);
-    k={d:jwk.d,pub:b64u(await crypto.subtle.exportKey('raw',kp.publicKey))};
-    try{localStorage.setItem('femm_vapid',JSON.stringify(k))}catch(_){}
-  }
-  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:da64u(k.pub)});
-  renderNotifiche();
+  let sub=st.sub;
+  if(sub&&!st.buona){await sub.unsubscribe();sub=null}
+  if(!sub)sub=await st.reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:st.pub});
+  if(st.buona&&st.registrata&&st.perm==='granted'){renderNotifiche();return}
+  apriRegistrazione(sub);
 }
 async function renderNotifiche(errore){
-  const st=await statoNotifiche();
   const el=$('#notifiche');
+  el.innerHTML='<div class="card"><h2>🔔 Notifiche</h2><p class="muted">Controllo…</p></div>';
+  const st=await statoNotifiche();
   if(!st.ok){el.innerHTML='<div class="card"><h2>🔔 Notifiche</h2><p>Questo browser non supporta le notifiche. Apri l\'app da Chrome e aggiungila alla schermata Home.</p></div>';return}
-  const attive=st.sub&&st.k&&st.perm==='granted';
-  const codice=attive?JSON.stringify({sub:st.sub.toJSON(),d:st.k.d,pub:st.k.pub}):'';
+  const attive=st.buona&&st.registrata&&st.perm==='granted';
+  const daRegistrare=st.buona&&!st.registrata&&st.perm==='granted';
   el.innerHTML=`<div class="card"><h2>🔔 Notifiche dei risultati</h2>
     <p class="muted">Quando escono risultati nuovi (controllo alle 7:30, 11:00, 14:30 e 18:00) arriva una notifica con tutte le partite aggiornate.</p>
     ${errore?`<p class="avviso">${esc(errore)}</p>`:''}
-    ${attive?`<p><b>✅ Questo telefono è iscritto.</b> Se non l'hai già fatto, salva il codice su GitHub:</p>
-      <ol class="passi">
-        <li>Premi <b>Copia codice</b>.</li>
-        <li>Premi <b>Apri GitHub</b> → <b>New repository secret</b> (se PUSH esiste già, apri PUSH e premi la matita).</li>
-        <li>In <b>Name</b> scrivi <b>PUSH</b>, in <b>Secret</b> incolla il codice e premi <b>Add secret</b>.</li>
-      </ol>
-      <textarea class="codice" readonly id="codice">${esc(codice)}</textarea>
-      <div class="bar"><button class="btn pieno" id="copia">Copia codice</button><a class="btn" href="${SEGRETI}" target="_blank" rel="noopener" style="text-decoration:none">Apri GitHub</a></div>
-      <p class="muted">Il codice contiene la chiave per scrivere a questo telefono: non condividerlo. Se cancelli i dati di Chrome o reinstalli l'app, torna qui e salva il codice nuovo.</p>`
-    :`<div class="bar"><button class="btn pieno" id="attiva">Attiva notifiche</button></div>`}
+    ${attive?`<p><b>✅ Notifiche attive su questo telefono.</b></p>`
+     :daRegistrare?`<p><b>Quasi fatto:</b> tocca il pulsante, poi su GitHub tocca <b>Create</b> (o <b>Crea</b>). Dopo circa un minuto arriva una notifica di conferma.</p>
+        <div class="bar"><button class="btn pieno" id="registra">Registra su GitHub</button><button class="btn" id="ricontrolla">Ricontrolla</button></div>`
+     :`<p>Tocca il pulsante, consenti le notifiche e poi su GitHub tocca <b>Create</b> (o <b>Crea</b>).</p>
+        <div class="bar"><button class="btn pieno" id="attiva">Attiva notifiche</button></div>`}
+    <p class="muted">Se cancelli i dati di Chrome o reinstalli l'app, torna qui e ripeti: bastano due tocchi. Funziona solo dal tuo account GitHub.</p>
   </div>`;
-  $('#attiva')&&($('#attiva').onclick=()=>attivaNotifiche().catch(e=>renderNotifiche('Errore: '+e.message)));
-  $('#copia')&&($('#copia').onclick=async()=>{try{await navigator.clipboard.writeText(codice)}catch(_){const t=$('#codice');t.select();document.execCommand('copy')}$('#copia').textContent='Copiato ✓'});
+  const err=e=>renderNotifiche('Errore: '+e.message);
+  $('#attiva')&&($('#attiva').onclick=()=>attivaNotifiche().catch(err));
+  $('#registra')&&($('#registra').onclick=()=>apriRegistrazione(st.sub));
+  $('#ricontrolla')&&($('#ricontrolla').onclick=()=>renderNotifiche());
 }
 const viste={notifiche:()=>renderNotifiche(),reno:renderReno,partite:renderPartite,classifica:()=>{$('#classifica').innerHTML=`<div class="card"><h2>Classifica</h2>${tabClassifica()}</div>`}};
 function route(){

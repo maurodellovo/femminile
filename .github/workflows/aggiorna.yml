@@ -62,6 +62,11 @@ jobs:
           PROVA: "true"
         run: python scripts/notifica.py
       - if: steps.ora.outputs.ok == 'true' && inputs.prova != true
+        name: Chiave pubblica delle notifiche
+        env:
+          PUSH: ${{ secrets.PUSH }}
+        run: python scripts/chiave.py
+      - if: steps.ora.outputs.ok == 'true' && inputs.prova != true
         name: Scarica calendario e classifica
         run: python scripts/femminile.py
       - if: steps.ora.outputs.ok == 'true' && inputs.prova != true
@@ -71,7 +76,7 @@ jobs:
           git config user.name "aggiornamento-automatico"
           git config user.email "actions@users.noreply.github.com"
           for tentativo in 1 2 3; do
-            git add docs/data.json
+            git add docs/data.json docs/vapid.json 2>/dev/null || git add docs/data.json
             if git diff --cached --quiet; then echo "Nessuna modifica"; exit 0; fi
             git commit -q -m "Femminile: dati aggiornati"
             if git pull --rebase -q && git push -q; then echo "Salvato"; exit 0; fi
