@@ -185,7 +185,7 @@ async function renderNotifiche(errore){
   const attive=st.buona&&st.registrata&&st.perm==='granted';
   const daRegistrare=st.buona&&!st.registrata&&st.perm==='granted';
   el.innerHTML=`<div class="card"><h2>🔔 Notifiche dei risultati</h2>
-    <p class="muted">Quando escono risultati nuovi (controllo alle 7:30, 11:00, 14:30 e 18:00) arriva una notifica con tutte le partite aggiornate.</p>
+    <p class="muted">Quando escono risultati nuovi (controllo alle 8, 11, 15, 18 e 20) arriva una notifica con tutte le partite aggiornate.</p>
     ${errore?`<p class="avviso">${esc(errore)}</p>`:''}
     ${attive?`<p><b>✅ Notifiche attive su questo telefono.</b></p>`
      :daRegistrare?`<p><b>Quasi fatto:</b> tocca il pulsante, poi su GitHub tocca <b>Create</b> (o <b>Crea</b>). Dopo circa un minuto arriva una notifica di conferma.</p>

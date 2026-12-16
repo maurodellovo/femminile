@@ -2,13 +2,11 @@ name: Aggiorna femminile
 
 on:
   schedule:
-    # Ora italiana: 7:30, 11:00, 14:30, 18:00 tutto l'anno.
-    # Le cron sono in UTC: ci sono sia gli orari dell'ora solare sia quelli dell'ora legale,
-    # e il passo "Orario" lascia proseguire solo quelli giusti per la stagione.
-    - cron: "30 6,13 * * *"   # ora solare: 7:30 e 14:30
-    - cron: "0 10,17 * * *"   # ora solare: 11:00 e 18:00
-    - cron: "30 5,12 * * *"   # ora legale: 7:30 e 14:30
-    - cron: "0 9,16 * * *"    # ora legale: 11:00 e 18:00
+    # Ora italiana, tutti i giorni: 8:00, 11:00, 15:00, 18:00, 20:00 (tutto l'anno).
+    # Le cron sono in UTC: ci sono gli orari dell'ora solare e dell'ora legale,
+    # il passo "Orario" lascia proseguire solo quelli della stagione corrente.
+    - cron: "0 7,10,14,17,19 * * *"   # ora solare
+    - cron: "0 6,9,13,16,18 * * *"    # ora legale
   workflow_dispatch:
     inputs:
       prova:
@@ -42,7 +40,7 @@ jobs:
           if [ -n "$CRON" ]; then
             off=$(TZ=Europe/Rome date +%z)
             case "$off|$CRON" in
-              "+0100|30 6,13 * * *"|"+0100|0 10,17 * * *"|"+0200|30 5,12 * * *"|"+0200|0 9,16 * * *") ;;
+              "+0100|0 7,10,14,17,19 * * *"|"+0200|0 6,9,13,16,18 * * *") ;;
               *) ok=false; echo "Orario non della stagione corrente ($off, $CRON): salto" ;;
             esac
           fi
