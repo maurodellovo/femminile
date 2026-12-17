@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "endpoint": "https://fcm.googleapis.com/fcm/send/e_QuUbE8HbU:APA91bF28eI4mPT0p4F-HyqNCSlTzQynln0sXloXjcZAgzOrSy10JHmUz86Lqysv21139z3KS-OX4UdxQKgtaJVkbRd7RfUzsY0Hq5zLa64ab9VEgPkYBYYO6xtQjhsnmLtnIT7UaroL",
+  "keys": {
+   "p256dh": "BLqpTFzAhjBgqpOfLJuTcIt456weZ4BOMlAgpVb-pRSk6LVFLCEtJbOVCJlIFLq4oWq-1zPag9lfLrTdtfzd-tU",
+   "auth": "xd2aqMZBa0PZt9Md4p_FDw"
+  },
+  "nome": "Android",
+  "aggiunta": "2026-12-17"
+ }
+]
