@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: dati
@@ -82,6 +83,24 @@ jobs:
           exit 1
       - if: steps.ora.outputs.ok == 'true' && inputs.prova != true && steps.salva.outcome == 'success'
         name: Notifica i risultati nuovi
+        id: push
+        continue-on-error: true
         env:
           PUSH: ${{ secrets.PUSH }}
         run: python scripts/notifica.py
+      - name: Avviso notifiche da riattivare
+        if: steps.ora.outputs.ok == 'true' && steps.push.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="Notifiche da riattivare"
+          aperte=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$T\"" --json number -q '.[].number')
+          if [ -z "$aperte" ]; then
+            gh issue create -R "$GITHUB_REPOSITORY" -t "$T" -b "Google ha risposto che l'iscrizione alle notifiche del telefono non esiste più, quindi la notifica di questo aggiornamento non è arrivata.
+
+          Per riattivarle:
+          1. In Chrome apri l'app, tocca l'icona a sinistra dell'indirizzo → Autorizzazioni → Notifiche: Consenti.
+          2. Apri 🔔 Notifiche e tocca Attiva notifiche, poi su GitHub tocca Create.
+
+          Questa segnalazione si chiude da sola quando il telefono è registrato di nuovo."
+          fi
