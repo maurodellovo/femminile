@@ -15,14 +15,14 @@
   },
   {
    "squadra": "MURRI",
-   "g": 6,
-   "v": 5,
+   "g": 7,
+   "v": 6,
    "n": 1,
    "p": 0,
-   "gf": 26,
-   "gs": 4,
-   "dr": 22,
-   "pt": 16
+   "gf": 28,
+   "gs": 5,
+   "dr": 23,
+   "pt": 19
   },
   {
    "squadra": "TEAM SPORT WOMEN",
@@ -37,13 +37,13 @@
   },
   {
    "squadra": "HSL LEONESSE BLU",
-   "g": 6,
+   "g": 7,
    "v": 4,
    "n": 1,
-   "p": 1,
-   "gf": 14,
-   "gs": 10,
-   "dr": 4,
+   "p": 2,
+   "gf": 15,
+   "gs": 12,
+   "dr": 3,
    "pt": 13
   },
   {
@@ -512,9 +512,9 @@
    "fase": "Andata",
    "casa": "HSL LEONESSE BLU",
    "ospite": "MURRI",
-   "gc": null,
-   "go": null,
-   "risultato": "",
+   "gc": 1,
+   "go": 2,
+   "risultato": "1 - 2",
    "data": "2026-12-16",
    "ora": "21:30",
    "campo": "PIZZOLI",
@@ -1375,6 +1375,6 @@
    "n": 18
   }
  ],
- "aggiornato": "2026-12-16T08:15",
- "controllato": "2026-12-17T11:00"
+ "aggiornato": "2026-12-17T18:00",
+ "controllato": "2026-12-17T18:00"
 }
