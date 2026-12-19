@@ -6,11 +6,22 @@ def get(u):
 def testo(t):
     t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S)
     t=html.unescape(re.sub(r'<[^>]+>','\n',t)); return re.sub(r'\n\s*\n+','\n',t)
-q='https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato=U13S%2FM&codice_fase=1&codice_girone=86462'
-t=get(q)
-for m in re.finditer(r'<select[^>]*name="([^"]*)"[^>]*>(.*?)</select>',t,flags=re.S):
-    print('SEL',m.group(1),[ (a,b.strip()) for a,b in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)<',m.group(2))][:12])
-for m in sorted(set(re.findall(r'comitato_codice=([A-Z]+)',t))): print('COM',m)
-x=testo(t); i=x.find('Squadra'); print(x[max(0,i-100):i+1500])
-# sidebar links for regione
-for l in sorted(set(re.findall(r'href="([^"]*risultati[^"]*)"',t)))[:80]: print('L',html.unescape(l).replace('&reg','&reg'))
+def sel(t,name):
+    m=re.search(r'<select[^>]*name="'+name+r'"[^>]*>(.*?)</select>',t,flags=re.S)
+    return [(a,b.strip()) for a,b in re.findall(r'<option[^>]*value="([^"]*)"[^>]*>([^<]*)<',m.group(1))] if m else []
+t=get('https://fip.it/risultati/')
+com=sel(t,'comitato'); print('EM comitati',[c for c in com if any(k in c[1] for k in ['MODENA','BOLOGNA','FERRARA','REGGIO E','EMILIA'])])
+for cc in ['PMO','PBO','PFE','PRE']:
+    B='https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice='+cc+'&sesso=M'
+    t=get(B); camps=sel(t,'campionati'); print(cc,'campionati',camps)
+    for c,cn in camps:
+        if not re.search(r'13|14|ESORD|Esord',cn): continue
+        q=B+'&codice_campionato='+urllib.parse.quote(c,safe=''); t2=get(q)
+        for f,fn in sel(t2,'fasi') or [('1','')]:
+            t3=get(q+'&codice_fase='+f); gir=sel(t3,'gironi')
+            for g,gn in gir:
+                u=q+'&codice_fase='+f+'&codice_girone='+g; t4=get(u); T=t4.upper()
+                h=[w for w in ['CAMPOGALLIANO','ROYAL','FINALE E'] if w in T]
+                print('  ',cc,c,cn,f,fn,g,gn,h)
+                if h:
+                    print('  URL',u); x=testo(t4); i=x.find('Squadra'); print(x[max(0,i-50):i+1200])
