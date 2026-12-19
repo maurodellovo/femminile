@@ -7,15 +7,15 @@ def testo(t):
     t=re.sub(r'<script.*?</script>|<style.*?</style>','',t,flags=re.S)
     t=html.unescape(re.sub(r'<[^>]+>','\n',t)); return re.sub(r'\n\s*\n+','\n',t)
 B='https://fip.it/risultati/?group=campionati-regionali&regione_codice=EM&comitato_codice=REM&sesso=M&codice_campionato='
-for camp in ['U13S/M','U13G/M','U14S/M']:
+for camp in ['U13S/M','U13G/M']:
     q=B+urllib.parse.quote(camp,safe='')
     t=get(q)
     fasi=[];gir=[]
     for m in re.finditer(r'<select[^>]*name="([^"]*)"[^>]*>(.*?)</select>',t,flags=re.S):
         opts=re.findall(r'<option[^>]*value="(\d+)"[^>]*>([^<]*)<',m.group(2))
         if opts: print(camp,'SELECT',m.group(1),opts[:60])
-        if 'fase' in m.group(1): fasi=opts
-        if 'girone' in m.group(1): gir=opts
+        if m.group(1).startswith('fas'): fasi=opts
+        if m.group(1).startswith('giron'): gir=opts
     for f,fn in (fasi or [('1','')]):
         qf=q+'&codice_fase='+f
         if not gir:
