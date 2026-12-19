@@ -67,7 +67,8 @@ footer a{color:inherit}
 <header>
   <a href="#notifiche" class="campana" aria-label="Notifiche">🔔</a>
   <h1>⚽ Femminile</h1>
-  <p id="sotto">Calcio a 8 – Fun League · UISP Bologna</p>
+  <p id="sotto" style="margin-bottom:2px">Calcio a 8 – Fun League · UISP Bologna</p>
+  <p id="stato" style="margin:0 0 12px;font-size:12px;opacity:.85"></p>
   <nav>
     <a href="#reno">Reno Centese</a>
     <a href="#partite">Partite</a>
@@ -225,7 +226,9 @@ function route(){
 const fdt=v=>{if(!v)return'';const[d,t]=v.split('T');const[y,m,g]=d.split('-');return `${g}/${m}/${y} ${t}`};
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   D=j;$('#sotto').textContent=`${nome(D.torneo||'Calcio a 8 – Fun League')} · UISP Bologna`;
-  $('#piede').innerHTML=`Dati dal sito <a href="${esc(D.fonte)}">UISP Bologna</a> · ultimo aggiornamento ${esc(fdt(D.aggiornato))} · controllato ${esc(fdt(D.controllato))}`;
+  const breve=v=>fdt(v).replace(/\/\d{4}/,'');
+  $('#stato').textContent=`🔄 Dati del ${breve(D.aggiornato)} · ultimo controllo ${breve(D.controllato)}`;
+  $('#piede').innerHTML=`Dati dal sito <a href="${esc(D.fonte)}">UISP Bologna</a>`;
   addEventListener('hashchange',route);route();controllaNotifiche();
 }).catch(()=>{$('#reno').innerHTML='<div class="card"><p>Dati non ancora disponibili.</p></div>'});
 </script>
